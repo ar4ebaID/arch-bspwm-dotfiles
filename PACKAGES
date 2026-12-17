@@ -5,8 +5,6 @@ lib32-mesa
 vulkan-radeon
 lib32-vulkan-radeon
 bash-completion
-micro
-mc
 xorg-server
 xorg-apps
 xcolor
@@ -21,8 +19,12 @@ rofi
 ly
 gtk3
 gtk4
+lxappearance
 qt5-base
 qt6-base
+kvantum
+micro
+mc
 fastfetch
 polkit-gnome
 bluez
@@ -33,7 +35,6 @@ ffmpeg
 gst-plugins-good
 gst-libav
 feh
-lxappearance
 pavucontrol
 thunar
 gvfs
