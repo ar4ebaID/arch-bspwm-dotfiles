@@ -17,6 +17,5 @@ fi
 
 RANDOM_FILE="${files[RANDOM % ${#files[@]}]}"
 
-feh --bg-fill DP-0 "$RANDOM_FILE"
-feh --bg-fill HDMI-0 "$RANDOM_FILE"
-
+feh --bg-fill DP-1 "$RANDOM_FILE"
+feh --bg-fill DP-2 "$RANDOM_FILE"
