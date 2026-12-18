@@ -1,0 +1,122 @@
+### VARIABLES ###
+set $mod Mod4
+set $term kitty
+set $menu wofi --show drun
+
+
+### DISPLAY CONFIG ###
+output * bg ~/Images/Wallpapers/wall2.jpg fill
+output DP-1 mode 1920x1080@143.981Hz position 0,0
+output DP-2 mode 2560x1440@143.981Hz position 1920,0
+output HDMI-A-1 resolution 1920x1080@60Hz position 4480,0
+
+
+### ENABLE AUTOTILING ###
+exec autotiling
+
+### IDLE CONFIG ###
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+
+
+### INPUT CONFIG ###
+# Keyboard
+input type:keyboard {
+  xkb_layout "us,ru"
+  xkb_model "pc104"
+  xkb_options "grp:alt_shift_toggle"
+}
+
+# Mouse
+input type:pointer {
+    accel_profile adaptive
+    pointer_accel -0.6
+}
+
+
+### WINDOW GAPS ###
+gaps inner 10
+gaps outer 10
+
+
+### BORDERS & COLORS ###
+default_border pixel 5
+default_floating_border pixel 5
+smart_borders on
+
+client.focused			#706dd1 #706dd1 #706dd1 #706dd1
+client.focused_inactive		#282a36 #282a36 #282a36 #282a36
+client.unfocused		#282a36 #282a36 #282a36 #282a36
+client.urgent			#706dd1 #706dd1 #706dd1 #706dd1
+
+### KEY BIND ###
+
+    # Move/Resize floating window
+    floating_modifier $mod normal
+
+    # Kill
+    bindsym $mod+w kill
+
+    # Reload sway
+    bindsym $mod+Alt+r reload
+
+    # Apps
+    bindsym $mod+Return exec $term
+    bindsym $mod+Space exec $menu
+
+    # Focus window
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+
+    # Move window
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+
+    # Workspaces:
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+6 workspace number 6
+    bindsym $mod+7 workspace number 7
+
+    # Move focused window to workspace
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4
+    bindsym $mod+Shift+5 move container to workspace number 5
+    bindsym $mod+Shift+6 move container to workspace number 6
+    bindsym $mod+Shift+7 move container to workspace number 7
+
+    # Floating/Tiling window
+    bindsym $mod+f floating toggle
+    
+    # Media
+    # Volume
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
+
+    # Player
+    bindsym --locked XF86AudioPlay exec playerctl play-pause
+    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPrev exec playerctl previous
+    bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
+
+    # Special keys to adjust brightness via brightnessctl
+    # bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    # bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+
+
+# include /etc/sway/config.d/*
